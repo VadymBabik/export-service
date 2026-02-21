@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package export;
+
+service ExportService {
+  rpc GenerateSinglePdf (SinglePdfRequest) returns (stream FileChunk);
+  rpc GenerateCombinedPdf (CombinedPdfRequest) returns (stream FileChunk);
+  rpc GenerateCsv (CsvRequest) returns (stream FileChunk);
+  rpc GetHealth (Empty) returns (HealthResponse);
+}
+
+message PostData {
+  string title = 1;
+  string content = 2;
+  string author_name = 3;
+  string created_at = 4;
+}
+
+message SinglePdfRequest {
+  PostData post = 1;
+}
+
+message CombinedPdfRequest {
+  repeated PostData posts = 1;
+}
+
+message CsvRequest {
+  repeated PostData posts = 1;
+}
+
+message FileChunk {
+  bytes data = 1;
+}
+
+message HealthResponse {
+  bool healthy = 1;
+  int32 active_jobs = 2;
+}
+
+message Empty {}
